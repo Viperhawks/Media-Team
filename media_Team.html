@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Thomas Church — Media Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --deep: #0d0a06;
+    --parchment: #f5ede0;
+    --warm: #1a1208;
+    --accent: #7c4a1e;
+    --cream: #fdf6ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--deep);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Radial glow background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 100%, rgba(124,74,30,0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 28px 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .cross-ornament {
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.6em;
+    margin-bottom: 20px;
+    display: block;
+    opacity: 0.8;
+  }
+
+  .church-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .tagline {
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,237,224,0.55);
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px auto 0;
+    max-width: 320px;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  /* ── ROLE LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.5);
+    font-family: 'Cinzel', serif;
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── CARDS GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 540px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 26px 22px 22px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.55);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 20px rgba(201,168,76,0.08);
+  }
+
+  /* Corner ornament */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, transparent 50%, rgba(201,168,76,0.08) 50%);
+    border-bottom-left-radius: 40px;
+  }
+
+  /* Number badge */
+  .card-number {
+    position: absolute;
+    top: 14px; right: 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  .member-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+    padding-right: 28px;
+  }
+
+  .role-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  /* Tag colors by role type */
+  .tag-coord   { color: #c9a84c; border-color: rgba(201,168,76,0.45); background: rgba(201,168,76,0.06); }
+  .tag-photo   { color: #9bbfe8; border-color: rgba(155,191,232,0.4); background: rgba(155,191,232,0.06); }
+  .tag-video   { color: #b89de0; border-color: rgba(184,157,224,0.4); background: rgba(184,157,224,0.06); }
+  .tag-edit    { color: #86d9b0; border-color: rgba(134,217,176,0.4); background: rgba(134,217,176,0.06); }
+  .tag-social  { color: #f0b87a; border-color: rgba(240,184,122,0.4); background: rgba(240,184,122,0.06); }
+  .tag-web     { color: #f07a7a; border-color: rgba(240,122,122,0.4); background: rgba(240,122,122,0.06); }
+  .tag-graphic { color: #e8d07a; border-color: rgba(232,208,122,0.4); background: rgba(232,208,122,0.06); }
+  .tag-cyber   { color: #7ae8e0; border-color: rgba(122,232,224,0.4); background: rgba(122,232,224,0.06); }
+  .tag-ai      { color: #d07ae8; border-color: rgba(208,122,232,0.4); background: rgba(208,122,232,0.06); }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: rgba(245,237,224,0.6);
+    font-weight: 300;
+  }
+
+  .contact-icon {
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  .contact-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    opacity: 0.7;
+    min-width: 56px;
+  }
+
+  /* Featured card (coordinator) */
+  .card.featured {
+    grid-column: span 2;
+    border-color: rgba(201,168,76,0.35);
+    background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(201,168,76,0.02) 100%);
+  }
+
+  .card.featured .member-name {
+    font-size: 1.6rem;
+  }
+
+  @media (max-width: 540px) {
+    .card.featured { grid-column: span 1; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    animation: fadeUp 1s 1.2s ease both;
+  }
+
+  .footer-verse {
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(245,237,224,0.4);
+    max-width: 400px;
+    margin: 0 auto 10px;
+    line-height: 1.6;
+  }
+
+  .footer-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.4s; }
+  .card:nth-child(2) { animation-delay: 0.55s; }
+  .card:nth-child(3) { animation-delay: 0.7s; }
+  .card:nth-child(4) { animation-delay: 0.85s; }
+  .card:nth-child(5) { animation-delay: 1.0s; }
+  .card:nth-child(6) { animation-delay: 1.15s; }
+  .card:nth-child(7) { animation-delay: 1.3s; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <span class="cross-ornament">✦ ✝ ✦</span>
+    <p class="church-name">St. Thomas Church</p>
+    <h1>The <em>Media</em> Ministry</h1>
+    <p class="tagline">Telling His story through every lens &amp; pixel</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#c9a84c"></div>Coordination</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9bbfe8"></div>Photography</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b89de0"></div>Videography</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#86d9b0"></div>Editing</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f0b87a"></div>Social Media</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f07a7a"></div>Web / Cyber</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8d07a"></div>Graphic Design</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d07ae8"></div>AI / Tech</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Astel — featured as lead -->
+    <div class="card featured">
+      <span class="card-number">01</span>
+      <div class="member-name">Astel</div>
+      <div class="role-tags">
+        <span class="tag tag-coord">Coordinator</span>
+        <span class="tag tag-web">Web Design</span>
+        <span class="tag tag-photo">Photography</span>
+        <span class="tag tag-cyber">Cybersecurity</span>
+        <span class="tag tag-ai">AI Engineer</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>8129804169</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kevin -->
+    <div class="card">
+      <span class="card-number">02</span>
+      <div class="member-name">Kevin</div>
+      <div class="role-tags">
+        <span class="tag tag-photo">Photography</span>
+        <span class="tag tag-video">Videography</span>
+        <span class="tag tag-edit">Editing</span>
+        <span class="tag tag-social">Social Media</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>8129494583</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emmanuel -->
+    <div class="card">
+      <span class="card-number">03</span>
+      <div class="member-name">Emmanuel</div>
+      <div class="role-tags">
+        <span class="tag tag-photo">Photography</span>
+        <span class="tag tag-video">Videography</span>
+        <span class="tag tag-edit">Editing</span>
+        <span class="tag tag-social">Social Media</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>9447278244</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aldrich -->
+    <div class="card">
+      <span class="card-number">04</span>
+      <div class="member-name">Aldrich</div>
+      <div class="role-tags">
+        <span class="tag tag-coord">Coordinator</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>9947757896</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sujith -->
+    <div class="card">
+      <span class="card-number">05</span>
+      <div class="member-name">Sujith</div>
+      <div class="role-tags">
+        <span class="tag tag-graphic">Graphic Design</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>8893464764</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Abiyona -->
+    <div class="card">
+      <span class="card-number">06</span>
+      <div class="member-name">Abiyona</div>
+      <div class="role-tags">
+        <span class="tag tag-coord">Coordinator</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>7907745680</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emilda -->
+    <div class="card">
+      <span class="card-number">07</span>
+      <div class="member-name">Emilda</div>
+      <div class="role-tags">
+        <span class="tag tag-coord">Coordinator</span>
+      </div>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="contact-type">📞 Call</span>
+          <span>9745075117</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-type">💬 WhatsApp</span>
+          <span>9946393193</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <footer>
+    <p class="footer-verse">"Whatever you do, do it with all your heart, as working for the Lord."</p>
+    <p class="footer-ref">Colossians 3:23</p>
+  </footer>
+
+</div>
+</body>
+</html>
